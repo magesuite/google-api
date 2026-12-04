@@ -3,6 +3,7 @@
     <module name="MageSuite_GoogleApi" setup_version="1.0.0">
         <sequence>
             <module name="Magento_InventoryDistanceBasedSourceSelection"/>
+            <module name="Magento_Quote"/>
         </sequence>
     </module>
 </config>

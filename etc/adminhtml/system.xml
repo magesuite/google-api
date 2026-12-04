@@ -32,6 +32,36 @@
                 </field>
                 <fieldset_css>cs-csfeature__logo</fieldset_css>
             </group>
+            <group id="geolocation_backpressure" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Geolocation Rate Limiting</label>
+                <comment>Limits requests to the storefront geolocation endpoint, which calls the Google Geocoding API with the backend API key. Requires the backpressure logger to be configured in app/etc/env.php.</comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable Rate Limiting</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="limit" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Requests Limit per Authenticated Customer</label>
+                    <backend_model>Magento\Quote\Model\Backpressure\Config\LimitValue</backend_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="guest_limit" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Requests Limit per Guest</label>
+                    <backend_model>Magento\Quote\Model\Backpressure\Config\LimitValue</backend_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="period" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Counter Resets in a ...</label>
+                    <source_model>Magento\Quote\Model\Backpressure\Config\PeriodSource</source_model>
+                    <backend_model>Magento\Quote\Model\Backpressure\Config\PeriodValue</backend_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
         </section>
         <section id="cataloginventory">
             <group id="source_selection_distance_based_google">

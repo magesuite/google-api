@@ -10,6 +10,10 @@ class Configuration
     protected const GOOGLE_API_CONSENT_REQUIRED_PATH = 'google/api/consent_required';
     protected const GOOGLE_MAP_ID_PATH = 'google/api/map_id';
     protected const DISTANCE_PROVIDER_HTTP_PROXY_PATH = 'cataloginventory/source_selection_distance_based_google/http_proxy';
+    protected const GEOLOCATION_BACKPRESSURE_ENABLED_PATH = 'google/geolocation_backpressure/enabled';
+    protected const GEOLOCATION_BACKPRESSURE_LIMIT_PATH = 'google/geolocation_backpressure/limit';
+    protected const GEOLOCATION_BACKPRESSURE_GUEST_LIMIT_PATH = 'google/geolocation_backpressure/guest_limit';
+    protected const GEOLOCATION_BACKPRESSURE_PERIOD_PATH = 'google/geolocation_backpressure/period';
 
     public function __construct(
         protected \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig,
@@ -71,5 +75,25 @@ class Configuration
     public function getMapId(): string
     {
         return (string) $this->scopeConfig->getValue(self::GOOGLE_MAP_ID_PATH);
+    }
+
+    public function isGeolocationBackpressureEnabled(): bool
+    {
+        return $this->scopeConfig->isSetFlag(self::GEOLOCATION_BACKPRESSURE_ENABLED_PATH, \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
+    }
+
+    public function getGeolocationBackpressureLimit(): int
+    {
+        return (int)$this->scopeConfig->getValue(self::GEOLOCATION_BACKPRESSURE_LIMIT_PATH, \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
+    }
+
+    public function getGeolocationBackpressureGuestLimit(): int
+    {
+        return (int)$this->scopeConfig->getValue(self::GEOLOCATION_BACKPRESSURE_GUEST_LIMIT_PATH, \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
+    }
+
+    public function getGeolocationBackpressurePeriod(): int
+    {
+        return (int)$this->scopeConfig->getValue(self::GEOLOCATION_BACKPRESSURE_PERIOD_PATH, \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
     }
 }

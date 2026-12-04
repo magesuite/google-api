@@ -14,4 +14,18 @@
             </argument>
         </arguments>
     </type>
+    <type name="Magento\Framework\App\Request\Backpressure\CompositeRequestTypeExtractor">
+        <arguments>
+            <argument name="extractors" xsi:type="array">
+                <item name="googleapi_geolocation" xsi:type="object">MageSuite\GoogleApi\Model\Backpressure\GeolocationRequestTypeExtractor</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\App\Backpressure\SlidingWindow\CompositeLimitConfigManager">
+        <arguments>
+            <argument name="configs" xsi:type="array">
+                <item name="googleapi-geolocation" xsi:type="object">MageSuite\GoogleApi\Model\Backpressure\GeolocationLimitConfigManager</item>
+            </argument>
+        </arguments>
+    </type>
 </config>

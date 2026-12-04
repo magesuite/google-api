@@ -6,6 +6,12 @@
                 <consent_required>0</consent_required>
                 <map_id>DEMO_MAP_ID</map_id>
             </api>
+            <geolocation_backpressure>
+                <enabled>1</enabled>
+                <limit>20</limit>
+                <guest_limit>20</guest_limit>
+                <period>60</period>
+            </geolocation_backpressure>
         </google>
     </default>
 </config>
